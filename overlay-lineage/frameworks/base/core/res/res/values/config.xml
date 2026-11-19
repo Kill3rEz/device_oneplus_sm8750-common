@@ -10,5 +10,8 @@
 
     <!-- Path to fast charging status file to detect whether an oem fast charger is active -->
     <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/oplus_chg/battery/voocchg_ing</string>
+
+    <integer name="config_chargingMaxWatts">100</integer>
+    <string name="config_chargingMaxLabel" translatable="false">SuperVOOC</string>
     
 </resources>
