@@ -14,3 +14,8 @@ ro.opa.device_model_id=ga-oplus-skill-os121-211011
 # Live Photo EIS init returns a 0x0 grid and sendToEis fails with -1000,
 # which drops every video frame. The clip encodes (HEVC + AAC) with EIS off.
 persist.camera.livephoto.disable.eis=true
+
+# RKP
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com
+remote_provisioning.strongbox.rkp_only=true
