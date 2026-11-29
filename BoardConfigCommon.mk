@@ -116,6 +116,11 @@ TARGET_KERNEL_CONFIG := vendor/dodge_defconfig
 # sandbox, no per-path RW mounts) — matches how the Axion tree (unsandboxed) builds this module.
 BUILD_BROKEN_SRC_DIR_IS_WRITABLE := true
 
+# dodge exports hardware/nxp/keymint/generic for the NXP StrongBox KeyMint. Its unused
+# authsecret and KM200 modules install the same init/VINTF file names as the root-namespace
+# CLO keymaster modules in vendor/nxp/opensource/keymaster, which kati reports as duplicate rules.
+BUILD_BROKEN_DUP_RULES := true
+
 # Kernel modules
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(COMMON_PATH)/modules.load.system_dlkm))
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
