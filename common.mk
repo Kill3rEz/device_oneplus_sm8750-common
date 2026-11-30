@@ -7,7 +7,11 @@
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+# Virtual A/B with compression: libsnapshot dropped the legacy dm-snapshot path, so an OTA
+# whose payload does not enable VABC fails with "Using legacy Virtual A/B (dm-snapshot)".
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
+PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
+PRODUCT_VIRTUAL_AB_COMPRESSION_FACTOR := 65536
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
