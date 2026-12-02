@@ -46,6 +46,14 @@ BOARD_USES_ALSA_AUDIO := true
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := sun
 
+# Boot control: librecovery_updater (CLO bootctrl HAL, recovery and fastbootd) switches the
+# UFS boot LUN when the active slot changes. Without this it is built for the legacy
+# UFS_IOCTL_QUERY ioctl, which the GKI kernel does not implement, so SetActiveBootSlot fails
+# with "Failed to switch xbl boot partition" and no OTA can switch slots. Use /dev/ufs-bsg0.
+SOONG_CONFIG_NAMESPACES += ufsbsg
+SOONG_CONFIG_ufsbsg += ufsframework
+SOONG_CONFIG_ufsbsg_ufsframework := bsg
+
 # Boot
 BOARD_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
