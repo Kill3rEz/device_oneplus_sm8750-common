@@ -181,4 +181,6 @@
     
     <!-- Whether device has physical tri state switch -->
     <bool name="config_hasAlertSlider">true</bool>
+
+    <string name="config_bypassChargingPath" translatable="false">/sys/class/oplus_chg/battery/mmi_charging_enable</string>
 </resources>
